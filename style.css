@@ -1,0 +1,85 @@
+:root{--navy:#0b2a4a;--ink:#14202b;--mute:#6b7785;--or1:#f7a21b;--or2:#f2681d;--tint:#fff0d9;--line:#f0e3d0;--ok:#2f9e6b;--blue:#1f5fa8;--r:22px;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.45 var(--font);color:var(--ink);min-height:100dvh;background:linear-gradient(180deg,#fff9f0,#ffeedd 55%,#ffe4cb) fixed;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;transition:transform .3s var(--ease),background .2s,opacity .2s;touch-action:manipulation}
+button:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
+:focus-visible{outline:3px solid rgba(242,104,29,.55);outline-offset:2px}
+a{color:var(--blue)}
+.mute{color:var(--mute);font-size:.88rem}
+.brand{letter-spacing:.16em;font-size:.85rem;color:var(--navy)}.brand span{color:var(--or2)}
+.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--mute);font-size:.78rem}
+/* botão principal (laranja da marca) */
+.cta{width:100%;padding:1rem 1.2rem;border-radius:18px;color:#fff;font-weight:600;font-size:1.05rem;background:linear-gradient(135deg,var(--or1),var(--or2));box-shadow:0 12px 26px rgba(242,104,29,.32)}
+.ghost{width:100%;padding:.85rem;border-radius:16px;background:rgba(11,42,74,.07);font-weight:500}
+.linkbtn{color:var(--blue);font-size:.92rem;padding:.4rem}
+/* entrar / criar conta */
+.authscreen{min-height:100dvh;display:grid;place-items:center;padding:1.2rem}
+.acard{background:#fff;border-radius:28px;padding:1.8rem;width:min(420px,100%);box-shadow:0 24px 60px rgba(190,110,40,.18)}
+.acard h1{font-size:1.7rem;letter-spacing:-.03em;margin:.8rem 0 .2rem}
+.sub{color:var(--mute);margin-bottom:1rem;font-size:.95rem}
+.tabs{display:flex;gap:.3rem;background:rgba(11,42,74,.07);border-radius:980px;padding:.25rem;margin-bottom:1rem}
+.tabs button{flex:1;padding:.55rem;border-radius:980px;font-size:.9rem;font-weight:500}
+.tabs .on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+form{display:grid;gap:.7rem}
+input{font:inherit;padding:.85rem 1rem;border:1px solid transparent;border-radius:14px;background:rgba(11,42,74,.06);color:var(--ink);width:100%}
+.pw{display:flex;align-items:center;position:relative}.pw input{padding-right:5.5rem}
+.pw-btn{position:absolute;right:.5rem;color:var(--blue);font-size:.9rem;padding:.45rem .7rem;border-radius:980px}
+#authMsg,#msg,#dMsg{font-size:.92rem;color:var(--navy);margin-top:.7rem}#msg:empty,#dMsg:empty,#authMsg:empty{margin:0}
+/* topo */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,247,236,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(240,227,208,.7)}
+.topin{max-width:520px;margin:0 auto;padding:.7rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.avatar,.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue))}
+/* tela de reserva */
+.wrap{max-width:520px;margin:0 auto;padding:1rem 1.1rem 2rem;display:grid;gap:1.4rem}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 8px 28px rgba(190,110,40,.12)}
+.venue{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem}
+.venue small{display:block;color:var(--mute);font-size:.82rem}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:var(--gold,#d9a441);background:var(--navy);color:#f0cf7e}
+.price{margin-left:auto;text-align:right;font-weight:700;color:var(--or2);font-variant-numeric:tabular-nums}.price small{color:var(--mute);font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem}
+h2{font-size:1.1rem;letter-spacing:-.015em;font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.7rem 1.1rem;border-radius:16px;background:#fff;border:1px solid var(--line);font-weight:500}
+.chip.on,.slot.on{background:var(--tint);border-color:var(--or1);color:#a24a00}
+.dates{display:flex;gap:.55rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem .1rem .6rem;margin:0 -1.1rem;padding-inline:1.1rem;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.d{flex:0 0 auto;width:62px;padding:.65rem 0;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center;scroll-snap-align:start}
+.d small{display:block;font-size:.78rem;color:var(--mute);text-transform:capitalize}
+.d b{font-size:1.35rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.d.on{background:linear-gradient(160deg,var(--or1),var(--or2));border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(242,104,29,.33)}.d.on small{color:rgba(255,255,255,.9)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.slot{padding:.8rem 0;border-radius:15px;background:#fff;border:1px solid var(--line);font-weight:500;font-variant-numeric:tabular-nums}
+.slot:disabled{opacity:.45;text-decoration:line-through;background:#f7f1e8;cursor:not-allowed}
+.hint{grid-column:1/-1;color:var(--mute);font-size:.92rem}
+.sumcard{position:sticky;bottom:.8rem;background:rgba(255,255,255,.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:24px;padding:1rem;box-shadow:0 14px 40px rgba(190,110,40,.25);display:grid;gap:.7rem}
+#sumTxt{font-weight:600;font-size:.98rem;text-align:center}
+/* painel lateral */
+dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(420px,92vw);border:0;border-radius:28px 0 0 28px;padding:1.3rem;background:rgba(255,250,243,.96);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:-20px 0 60px rgba(0,0,0,.25);overflow:auto;color:var(--ink)}
+dialog.drawer[open]{animation:slide .5s var(--ease)}
+dialog.drawer::backdrop{background:rgba(20,32,43,.4);backdrop-filter:blur(4px)}
+@keyframes slide{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+.dh{display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem}
+.who{min-width:0;flex:1}.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{color:var(--mute);font-size:.85rem}
+.x{width:36px;height:36px;border-radius:50%;background:rgba(11,42,74,.08);font-size:1.3rem}
+.blist{list-style:none;display:grid;gap:.7rem;margin:1rem 0}
+.bk{background:#fff;border-radius:18px;padding:.9rem 1rem;border-left:4px solid var(--blue);box-shadow:0 4px 16px rgba(190,110,40,.08);display:grid;gap:.5rem}
+.bk.confirmed{border-color:var(--ok)}.bk.pending_payment{border-color:var(--or1)}.bk.cancelled,.bk.expired,.bk.past{border-color:#c9ced6}
+.bk .t{display:flex;justify-content:space-between;gap:.6rem}.bk small{display:block;color:var(--mute);font-size:.85rem}
+.tag{font-size:.75rem;padding:.15rem .6rem;border-radius:980px;background:rgba(11,42,74,.07);width:fit-content}
+.bk.confirmed .tag{background:rgba(47,158,107,.14);color:#1c6b4a}.bk.pending_payment .tag{background:var(--tint);color:#a24a00}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.acts button{padding:.45rem .9rem;border-radius:980px;font-size:.85rem;background:rgba(11,42,74,.07)}
+.acts .pay{background:linear-gradient(135deg,var(--or1),var(--or2));color:#fff}
+.acts .del{color:#c0392b;background:rgba(192,57,43,.09)}
+.empty{text-align:center;color:var(--mute);padding:1.5rem 0}
+/* aviso */
+.toast{position:fixed;left:1rem;bottom:1rem;z-index:30;display:flex;align-items:center;gap:.7rem;background:#fff;border-radius:20px;padding:.7rem 1.1rem .7rem .7rem;box-shadow:0 14px 40px rgba(0,0,0,.2);max-width:calc(100vw - 2rem);animation:slide .5s var(--ease)}
+.tick{width:38px;height:38px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:700}
+.toast small{display:block;color:var(--mute);font-size:.82rem}
+@media(min-width:700px){.sumcard{bottom:1.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){.top,.sumcard,dialog.drawer{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){.chip,.slot,.d,.bk{border:2px solid #000}.mute,.hint{color:#000}}

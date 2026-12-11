@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4e4">
+<title>Reservas | Wanel Beach</title>
+<meta name="description" content="Reserve sua quadra de areia no Wanel Beach, em Sorocaba - SP.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Entrar / criar conta (a conta é obrigatória para reservar) -->
+<main id="auth" class="authscreen" hidden>
+  <div class="acard">
+    <b class="brand">WANEL <span>BEACH</span></b>
+    <h1 id="authTitle">Entrar</h1>
+    <p class="sub">Entre na sua conta para reservar uma quadra.</p>
+    <div class="tabs" id="authTabs"><button type="button" data-mode="login" class="on">Entrar</button><button type="button" data-mode="signup">Criar conta</button></div>
+    <form id="authForm" novalidate>
+      <input id="aName" placeholder="Nome completo" autocomplete="name" hidden>
+      <input id="aPhone" placeholder="Telefone (WhatsApp)" autocomplete="tel" inputmode="tel" hidden>
+      <input id="aEmail" type="email" placeholder="E-mail" autocomplete="email">
+      <div class="pw"><input id="aPass" type="password" placeholder="Senha (mínimo 8 caracteres)" autocomplete="current-password"><button type="button" class="pw-btn" id="aPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+      <button class="cta" type="submit" id="aSubmit">Entrar</button>
+      <button type="button" class="linkbtn" id="aForgot">Esqueci minha senha</button>
+    </form>
+    <p id="authMsg" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<!-- Reservar -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="topin">
+      <b class="brand">WANEL <span>BEACH</span><small>Reservas</small></b>
+      <button type="button" class="avatar" id="avatar" aria-label="Abrir minha conta">W</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card venue">
+      <span class="logo" aria-hidden="true">W</span>
+      <div><b>Wanel Beach</b><small>Esportes na areia · Sorocaba - SP</small></div>
+      <span class="price">R$ 90,00<small>/hora</small></span>
+    </section>
+
+    <section>
+      <div class="row"><h2>Modalidade</h2></div>
+      <div class="chips" id="sports"></div>
+    </section>
+
+    <section>
+      <div class="row"><h2>Quadra</h2></div>
+      <div class="chips" id="courts"></div>
+    </section>
+
+    <section>
+      <div class="row"><h2>Selecione a data</h2><span class="mute" id="monthLbl"></span></div>
+      <div class="dates" id="dates"></div>
+    </section>
+
+    <section>
+      <div class="row"><h2>Horários disponíveis</h2><span class="mute" id="openCount"></span></div>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="sumcard">
+      <p id="sumTxt" aria-live="polite"></p>
+      <button type="button" class="cta" id="confirmBtn">Confirmar reserva <span aria-hidden="true">↗</span></button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<!-- Painel lateral do usuário -->
+<dialog id="drawer" class="drawer" aria-label="Minha conta">
+  <header class="dh">
+    <span class="av" id="dAv">W</span>
+    <div class="who"><b id="dName"></b><small id="dMail"></small></div>
+    <button type="button" class="x" id="dClose" aria-label="Fechar">×</button>
+  </header>
+  <div class="tabs" id="dTabs"><button type="button" data-t="up" class="on">Minhas reservas</button><button type="button" data-t="hist">Histórico</button></div>
+  <ul class="blist" id="dList"></ul>
+  <p id="dMsg" role="status" aria-live="polite"></p>
+  <button type="button" class="ghost" id="logout">Sair da conta</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="tick" aria-hidden="true">✓</span><div><b id="toastT"></b><small id="toastS"></small></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
