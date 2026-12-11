@@ -128,7 +128,9 @@ function renderDates() {
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i), s = isoOf(d);
     h += `<button type="button" class="d${s === S.date ? ' on' : ''}" data-d="${s}"><small>${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</small><b>${d.getDate()}</b></button>`;
   }
+  const x = $('#dates').scrollLeft;
   $('#dates').innerHTML = h;
+  $('#dates').scrollLeft = x;   // mantém a rolagem ao escolher uma data no celular
   $('#monthLbl').textContent = S.date ? parse(S.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : '';
 }
 function selectSport(id) { S.sport = id; if (!S.courts.some((c) => c.id === S.court && c.sportIds.includes(id))) S.court = ''; renderSports(); renderCourts(); loadSlots(); }
