@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff4e4">
+<meta name="color-scheme" content="light">
 <title>Reservas | Wanel Beach</title>
 <meta name="description" content="Reserve sua quadra de areia no Wanel Beach, em Sorocaba - SP.">
 <link rel="stylesheet" href="style.css">
@@ -13,19 +14,19 @@
 <!-- Entrar / criar conta (a conta é obrigatória para reservar) -->
 <main id="auth" class="authscreen" hidden>
   <div class="acard">
-    <b class="brand">WANEL <span>BEACH</span></b>
+    <div class="abrand"><span class="logo" aria-hidden="true">W</span><b class="brand">WANEL <span>BEACH</span><small>Reservas</small></b></div>
     <h1 id="authTitle">Entrar</h1>
-    <p class="sub">Entre na sua conta para reservar uma quadra.</p>
-    <div class="tabs" id="authTabs"><button type="button" data-mode="login" class="on">Entrar</button><button type="button" data-mode="signup">Criar conta</button></div>
+    <p class="sub" id="authSub">Entre para reservar sua quadra e acompanhar seus horários.</p>
+    <div class="tabs" id="authTabs" role="group" aria-label="Entrar ou criar conta"><button type="button" data-mode="login" class="on">Entrar</button><button type="button" data-mode="signup">Criar conta</button></div>
     <form id="authForm" novalidate>
-      <input id="aName" placeholder="Nome completo" autocomplete="name" hidden>
-      <input id="aPhone" placeholder="Telefone (WhatsApp)" autocomplete="tel" inputmode="tel" hidden>
-      <input id="aEmail" type="email" placeholder="E-mail" autocomplete="email">
-      <div class="pw"><input id="aPass" type="password" placeholder="Senha (mínimo 8 caracteres)" autocomplete="current-password"><button type="button" class="pw-btn" id="aPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+      <label class="fld">Nome completo<input id="aName" placeholder="Nome e sobrenome" autocomplete="name" hidden></label>
+      <label class="fld">Telefone (WhatsApp)<input id="aPhone" placeholder="(15) 99999-9999" autocomplete="tel" inputmode="tel" hidden></label>
+      <label class="fld">E-mail<input id="aEmail" type="email" placeholder="nome@email.com" autocomplete="email" inputmode="email" autocapitalize="none"></label>
+      <label class="fld">Senha<span class="pw"><input id="aPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="pw-btn" id="aPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></span><small class="fh">Use pelo menos 8 caracteres.</small></label>
+      <p id="authMsg" role="status" aria-live="polite"></p>
       <button class="cta" type="submit" id="aSubmit">Entrar</button>
       <button type="button" class="linkbtn" id="aForgot">Esqueci minha senha</button>
     </form>
-    <p id="authMsg" role="status" aria-live="polite"></p>
   </div>
 </main>
 
@@ -88,7 +89,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="tick" aria-hidden="true">✓</span><div><b id="toastT"></b><small id="toastS"></small></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

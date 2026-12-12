@@ -37,6 +37,7 @@ function setMode(m) {
   mode = m; $('#authMsg').textContent = '';
   $('#authTitle').textContent = { login: 'Entrar', signup: 'Criar conta', reset: 'Nova senha' }[m];
   $('#aSubmit').textContent = { login: 'Entrar', signup: 'Criar conta', reset: 'Salvar nova senha' }[m];
+  $('#authSub').textContent = { login: 'Entre para reservar sua quadra e acompanhar seus horários.', signup: 'Crie sua conta para reservar quadras e ver suas reservas em um só lugar.', reset: 'Escolha uma nova senha para sua conta.' }[m];
   $('#aName').hidden = $('#aPhone').hidden = m !== 'signup';
   $('#aEmail').hidden = $('#aForgot').hidden = $('#authTabs').hidden = m === 'reset';
   $('#aPass').autocomplete = m === 'login' ? 'current-password' : 'new-password';
@@ -96,6 +97,11 @@ $('#authForm').addEventListener('submit', async (e) => {
       : /invalid login/i.test(m) ? 'E-mail ou senha incorretos.'
       : /password/i.test(m) ? 'Senha muito fraca. Use pelo menos 8 caracteres.' : 'Não foi possível concluir. Confira os dados.');
   }
+});
+/* validação do e-mail ao sair do campo */
+$('#aEmail').addEventListener('blur', () => {
+  const v = $('#aEmail').value.trim(), bad = !!v && !/^\S+@\S+\.\S+$/.test(v);
+  $('#aEmail').setAttribute('aria-invalid', bad); $('#authMsg').textContent = bad ? 'Confira o e-mail e tente de novo.' : '';
 });
 $('#aForgot').addEventListener('click', async () => {
   const email = $('#aEmail').value.trim();
