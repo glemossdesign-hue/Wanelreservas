@@ -128,17 +128,45 @@ function renderCourts() {
   $('#courts').innerHTML = !S.sport ? '<p class="hint">Escolha a modalidade primeiro.</p>'
     : list.length ? list.map((c) => `<button type="button" class="chip${c.id === S.court ? ' on' : ''}" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('') : '<p class="hint">Nenhuma quadra para essa modalidade.</p>';
 }
+const QUICK_DAYS = 7;    // faixa rápida: hoje + 7 dias
+const MAX_DAYS = 30;     // o calendário libera os próximos 30 dias (igual ao que o site já oferecia)
 function renderDates() {
-  const today = new Date(); let h = '';
-  for (let i = 0; i < 30; i++) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i), s = isoOf(d);
-    h += `<button type="button" class="d${s === S.date ? ' on' : ''}" data-d="${s}"><small>${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</small><b>${d.getDate()}</b></button>`;
-  }
+  const t = new Date(), list = [];
+  for (let i = 0; i <= QUICK_DAYS; i++) list.push(isoOf(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i)));
+  if (S.date && !list.includes(S.date)) list.push(S.date);   // data escolhida no calendário continua visível
+  const h = list.map((s) => { const d = parse(s);
+    return `<button type="button" class="d${s === S.date ? ' on' : ''}" data-d="${s}"><small>${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</small><b>${d.getDate()}</b></button>`; }).join('');
   const x = $('#dates').scrollLeft;
   $('#dates').innerHTML = h;
   $('#dates').scrollLeft = x;   // mantém a rolagem ao escolher uma data no celular
   $('#monthLbl').textContent = S.date ? parse(S.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : '';
 }
+/* ---------- calendário "Ver mais datas" ---------- */
+let calMonth;
+function calLimits() { const m = new Date(); m.setDate(m.getDate() + MAX_DAYS - 1); return [isoOf(new Date()), isoOf(m)]; }
+function renderCal() {
+  const [min, max] = calLimits(), y = calMonth.getFullYear(), m = calMonth.getMonth();
+  let g = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((x) => `<i aria-hidden="true">${x}</i>`).join('') + '<u></u>'.repeat(new Date(y, m, 1).getDay());
+  for (let d = 1, n = new Date(y, m + 1, 0).getDate(); d <= n; d++) {
+    const s = `${y}-${pad(m + 1)}-${pad(d)}`, off = s < min || s > max;
+    g += `<button type="button" data-cd="${s}" class="${s === S.date ? 'on' : ''}${s === min ? ' tod' : ''}"${off ? ' disabled' : ''} aria-label="${longDate(s)}"${s === S.date ? ' aria-pressed="true"' : ''}>${d}</button>`;
+  }
+  $('#calGrid').innerHTML = g;
+  $('#calTitle').textContent = calMonth.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  $('#calPrev').disabled = isoOf(calMonth) <= min.slice(0, 7) + '-01';
+  $('#calNext').disabled = isoOf(calMonth) >= max.slice(0, 7) + '-01';
+}
+function openCal() { const b = parse(S.date || isoOf(new Date())); calMonth = new Date(b.getFullYear(), b.getMonth(), 1); renderCal(); $('#calDlg').showModal(); }
+$('#moreDates').addEventListener('click', openCal);
+$('#calPrev').addEventListener('click', () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCal(); });
+$('#calNext').addEventListener('click', () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCal(); });
+$('#calClose').addEventListener('click', () => $('#calDlg').close());
+$('#calDlg').addEventListener('click', (e) => { if (e.target === $('#calDlg')) $('#calDlg').close(); });
+$('#calGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-cd]'); if (b && !b.disabled) {
+    $('#calDlg').close(); selectDate(b.dataset.cd);
+    const bar = $('#dates'), el = bar.querySelector('.d.on');   // leva a faixa até a data escolhida
+    if (el) bar.scrollTo({ left: el.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+  } });
 function selectSport(id) { S.sport = id; if (!S.courts.some((c) => c.id === S.court && c.sportIds.includes(id))) S.court = ''; renderSports(); renderCourts(); loadSlots(); }
 function selectCourt(id) { S.court = id; renderCourts(); loadSlots(); }
 function selectDate(d) { S.date = d; renderDates(); loadSlots(); }

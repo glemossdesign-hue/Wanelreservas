@@ -149,3 +149,26 @@ dialog.drawer{padding-top:calc(1.3rem + env(safe-area-inset-top,0px));padding-bo
 #auth .cta{min-height:52px;border-radius:14px;color:#0b2a4a;background:linear-gradient(180deg,#f9a825,#f48e1b);box-shadow:none}
 #auth .linkbtn{min-height:44px;color:#0062ce}
 #authMsg:not(:empty){margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(120,120,128,.12);font-size:.9375rem;color:var(--ink)}
+
+/* ===== "Ver mais datas" e calendário ===== */
+.moredates{display:block;min-height:44px;margin-top:-.5rem;padding:0 .1rem;font-size:.875rem;color:#5e6a78;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(90,100,112,.4)}
+.moredates:hover{color:var(--ink)}
+dialog.caldlg{margin:auto;border:0;border-radius:24px;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));width:min(360px,92vw);background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(20,32,43,.35)}
+dialog.caldlg::backdrop{background:rgba(20,32,43,.4)}
+dialog.caldlg[open]{animation:slide .4s var(--ease)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.calhead b{font-size:1.05rem;letter-spacing:-.01em}.calhead b::first-letter{text-transform:uppercase}
+.calnav{width:44px;height:44px;border-radius:50%;font-size:1.5rem;color:#a14800}
+.calnav:disabled{opacity:.3;cursor:default}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-bottom:.8rem}
+.calgrid i{font-style:normal;font-size:.75rem;font-weight:600;color:var(--mute);padding:.3rem 0}
+.calgrid button{aspect-ratio:1;min-height:40px;border-radius:50%;font-size:1rem;font-variant-numeric:tabular-nums}
+.calgrid button:disabled{opacity:.3;cursor:default}
+.calgrid .tod{color:#a14800;font-weight:700}
+.calgrid .on{background:linear-gradient(180deg,#f9a825,#f48e1b);color:#0b2a4a;font-weight:700}
+@media(hover:hover){.calgrid button:not(:disabled):not(.on):hover{background:var(--tint)}}
+@media(max-width:600px){
+  dialog.caldlg{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0}
+  dialog.caldlg::before{content:"";display:block;width:36px;height:5px;border-radius:999px;background:rgba(60,60,67,.3);margin:0 auto .6rem}
+}
+@media(prefers-contrast:more){.moredates{color:#000}}

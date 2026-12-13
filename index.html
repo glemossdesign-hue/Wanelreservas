@@ -59,6 +59,7 @@
     <section>
       <div class="row"><h2>Selecione a data</h2><span class="mute" id="monthLbl"></span></div>
       <div class="dates" id="dates"></div>
+      <button type="button" class="moredates" id="moreDates">Ver mais datas</button>
     </section>
 
     <section>
@@ -73,6 +74,13 @@
     </section>
   </main>
 </div>
+
+<!-- Calendário de datas -->
+<dialog id="calDlg" class="caldlg" aria-labelledby="calTitle">
+  <div class="calhead"><button type="button" class="calnav" id="calPrev" aria-label="Mês anterior">‹</button><b id="calTitle"></b><button type="button" class="calnav" id="calNext" aria-label="Próximo mês">›</button></div>
+  <div class="calgrid" id="calGrid"></div>
+  <button type="button" class="ghost" id="calClose">Fechar</button>
+</dialog>
 
 <!-- Painel lateral do usuário -->
 <dialog id="drawer" class="drawer" aria-label="Minha conta">
